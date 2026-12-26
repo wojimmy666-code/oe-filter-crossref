@@ -2,6 +2,12 @@ name: Publish packages
 
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: Which registry to publish
+        type: choice
+        options: [all, pypi, npm]
+        default: all
   release:
     types: [published]
 
@@ -10,6 +16,7 @@ permissions:
 
 jobs:
   publish-npm:
+    if: github.event_name == 'release' || inputs.target == 'all' || inputs.target == 'npm'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -23,6 +30,7 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
   publish-pypi:
+    if: github.event_name == 'release' || inputs.target == 'all' || inputs.target == 'pypi'
     runs-on: ubuntu-latest
     permissions:
       contents: read
