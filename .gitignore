@@ -1,0 +1,12 @@
+node_modules/
+*.tgz
+npm-debug.log*
+dist/
+build/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.task-codex.md

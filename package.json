@@ -1,0 +1,57 @@
+{
+  "name": "oe-filter-crossref",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Offline-ready lookup library and CLI for 1,014 passenger-car cabin, engine air, and oil filter SKUs with 3,316 MANN-FILTER, MAHLE, BOSCH, HENGST, and SOFIMA aftermarket cross-references.",
+  "homepage": "https://www.dasherfilter.com/developers/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wojimmy666-code/oe-filter-crossref.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wojimmy666-code/oe-filter-crossref/issues"
+  },
+  "keywords": [
+    "automotive",
+    "filters",
+    "oem",
+    "oe-number",
+    "cross-reference",
+    "mann-filter",
+    "mahle",
+    "bosch",
+    "hengst",
+    "sofima",
+    "cabin-filter",
+    "oil-filter",
+    "air-filter",
+    "byd",
+    "toyota",
+    "aftermarket"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs"
+    }
+  },
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "bin": {
+    "oe-filter-crossref": "./bin/cli.mjs"
+  },
+  "files": [
+    "src/",
+    "bin/",
+    "data/skus-index.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/index.test.mjs"
+  }
+}
