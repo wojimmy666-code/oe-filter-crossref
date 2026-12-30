@@ -84,3 +84,11 @@ HDASHER is an independent manufacturer. OE and aftermarket references are for ca
 ## Development
 
 Run `npm test` and `npm pack --dry-run` with Node 24. For Python, install the project with `python -m pip install -e .` and run `python -m unittest discover -s test -v`. Maintainers can refresh both data copies with `node scripts/sync-data.mjs` and review the counts and test fixtures before release.
+
+## Technical Guides & Regional Editions (HDASHER)
+
+- [BYD Atto 3, Dolphin, Seal U & Dolphin Mini Cabin Filter Size & OE Guide](https://www.dasherfilter.com/guides/byd-atto-3-dolphin-seal-u-cabin-filter-size-oe-guide/)
+- [MANN-FILTER vs MAHLE vs Private-Label Cabin Filters (B2B Sourcing Comparison)](https://www.dasherfilter.com/guides/mann-filter-vs-mahle-vs-private-label-cabin-filters/)
+- [EV HEPA vs Activated Carbon Cabin Air Filters: Pressure Drop & Selection](https://www.dasherfilter.com/guides/ev-hepa-vs-activated-carbon-cabin-filters/)
+- [448 Dedicated Photographed OE SKU Specification Pages](https://www.dasherfilter.com/products/oe-reference-catalogue/)
+- [HDASHER Edição em Português (Brasil & Portugal)](https://www.dasherfilter.com/pt/)
