@@ -33,6 +33,24 @@ test('both packages ship identical data', () => {
     readFileSync('python/oe_filter_crossref/data/skus-index.json'));
 });
 
+test('catalogue includes photographed SKU pages and English fitments', () => {
+  const { items } = JSON.parse(readFileSync('data/skus-index.json', 'utf8'));
+  assert.equal(items.length, 1014);
+  assert.equal(new Set(skus(items)).size, 1014);
+  const pages = items.filter(item => item.spec_url.startsWith(
+    'https://www.dasherfilter.com/products/oe-reference-catalogue/sku/'
+  ));
+  assert.equal(pages.length, 1011);
+  assert.equal(new Set(pages.map(item => item.spec_url)).size, 1011);
+  for (const item of pages) {
+    assert.match(item.spec_url, /\/sku\/[^/]+\/$/);
+    assert.ok(item.photo_url);
+  }
+  const fitments = items.flatMap(item => item.applications_en);
+  assert.equal(fitments.length, 1194);
+  for (const fitment of fitments) assert.doesNotMatch(fitment, /\p{Script=Han}/u);
+});
+
 test('normalization preserves leading zeros', () => {
   assert.equal(normalizeCode(' 00-a.b / c '), '00ABC');
   assert.equal(normalizeCode(null), '');

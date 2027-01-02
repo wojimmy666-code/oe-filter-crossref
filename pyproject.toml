@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "oe-filter-crossref"
-version = "1.0.0"
+version = "1.1.0"
 description = "Offline-ready lookup library and CLI for 1,014 passenger-car cabin, engine air, and oil filter SKUs with 3,316 MANN-FILTER, MAHLE, BOSCH, HENGST, and SOFIMA aftermarket cross-references."
 readme = "README.md"
 requires-python = ">=3.9"

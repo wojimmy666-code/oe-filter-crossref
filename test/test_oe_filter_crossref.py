@@ -37,6 +37,23 @@ class FilterTests(unittest.TestCase):
         self.assertEqual(Path("data/skus-index.json").read_bytes(),
                          Path("python/oe_filter_crossref/data/skus-index.json").read_bytes())
 
+    def test_catalogue_pages_and_english_fitments(self):
+        path = Path("python/oe_filter_crossref/data/skus-index.json")
+        items = json.loads(path.read_text(encoding="utf-8"))["items"]
+        self.assertEqual(len(items), 1014)
+        self.assertEqual(len(set(skus(items))), 1014)
+        prefix = "https://www.dasherfilter.com/products/oe-reference-catalogue/sku/"
+        pages = [item for item in items if item["spec_url"].startswith(prefix)]
+        self.assertEqual(len(pages), 1011)
+        self.assertEqual(len({item["spec_url"] for item in pages}), 1011)
+        for item in pages:
+            self.assertRegex(item["spec_url"], r"/sku/[^/]+/$")
+            self.assertTrue(item["photo_url"])
+        fitments = [app for item in items for app in item["applications_en"]]
+        self.assertEqual(len(fitments), 1194)
+        for fitment in fitments:
+            self.assertNotRegex(fitment, r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\U00020000-\U000323af]")
+
     def test_normalization(self):
         self.assertEqual(filters.normalize_code(" 00-a.b / c "), "00ABC")
         self.assertEqual(filters.normalize_code(None), "")

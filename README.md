@@ -1,6 +1,6 @@
 # oe-filter-crossref
 
-Search 1,014 passenger-car cabin, engine air and oil filter SKUs offline. Both packages include the same HDASHER catalogue with 3,316 aftermarket references across five makers and applications for 66 vehicle marques. The first lookup reads the bundled JSON into memory.
+Search 1,014 passenger-car cabin, engine air and oil filter SKUs offline. Both packages include the same HDASHER catalogue with 3,316 aftermarket references across five makers and 1,194 English fitments for 66 vehicle marques. The first lookup reads the bundled JSON into memory.
 
 ## JavaScript and TypeScript
 
@@ -75,6 +75,17 @@ Both libraries export `API_BASE_URL` and `OPENAPI_URL` for online integrations. 
 
 [MAHLE](https://www.dasherfilter.com/products/oe-reference-catalogue/cross-reference/mahle/) · [BOSCH](https://www.dasherfilter.com/products/oe-reference-catalogue/cross-reference/bosch/) · [MANN-FILTER](https://www.dasherfilter.com/products/oe-reference-catalogue/cross-reference/mann-filter/) · [HENGST](https://www.dasherfilter.com/products/oe-reference-catalogue/cross-reference/hengst/) · [SOFIMA](https://www.dasherfilter.com/products/oe-reference-catalogue/cross-reference/sofima/)
 
+## Guides, Tools & Regional Editions
+
+- [Batch OE / MANN / MAHLE Matcher](https://www.dasherfilter.com/tools/batch-oe-matcher/) — Paste up to 200 codes to check cross-references in one batch.
+- [Filter size chart for BYD, MG, Chery, Geely, Haval, Changan and Tesla](https://www.dasherfilter.com/products/ev-chinese-export-filter-size-chart/) — Compare dimensions across 106 SKUs.
+- [OE reference catalogue](https://www.dasherfilter.com/products/oe-reference-catalogue/) — Browse 1,011 dedicated SKU specification pages with product photos.
+- [Cabin filter sizes and OE numbers for BYD Atto 3, Dolphin and Seal U](https://www.dasherfilter.com/guides/byd-atto-3-dolphin-seal-u-cabin-filter-size-oe-guide/)
+- [MANN-FILTER, MAHLE and private-label cabin filters compared](https://www.dasherfilter.com/guides/mann-filter-vs-mahle-vs-private-label-cabin-filters/)
+- [HEPA and activated carbon cabin filters for EVs](https://www.dasherfilter.com/guides/ev-hepa-vs-activated-carbon-cabin-filters/)
+
+Regional editions are available in [Deutsch](https://www.dasherfilter.com/de/), [Français](https://www.dasherfilter.com/fr/) and [Português](https://www.dasherfilter.com/pt/).
+
 ## Data and fitment
 
 The software is MIT licensed. The bundled catalogue is provided by [HDASHER](https://www.dasherfilter.com/lookup/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original data is distributed unchanged. Credit HDASHER, link to the source and license, and indicate changes when redistributing the data.
@@ -85,10 +96,8 @@ HDASHER is an independent manufacturer. OE and aftermarket references are for ca
 
 Run `npm test` and `npm pack --dry-run` with Node 24. For Python, install the project with `python -m pip install -e .` and run `python -m unittest discover -s test -v`. Maintainers can refresh both data copies with `node scripts/sync-data.mjs` and review the counts and test fixtures before release.
 
-## Technical Guides & Regional Editions (HDASHER)
+To sync from a local website build, pass the path to its SKU index.
 
-- [BYD Atto 3, Dolphin, Seal U & Dolphin Mini Cabin Filter Size & OE Guide](https://www.dasherfilter.com/guides/byd-atto-3-dolphin-seal-u-cabin-filter-size-oe-guide/)
-- [MANN-FILTER vs MAHLE vs Private-Label Cabin Filters (B2B Sourcing Comparison)](https://www.dasherfilter.com/guides/mann-filter-vs-mahle-vs-private-label-cabin-filters/)
-- [EV HEPA vs Activated Carbon Cabin Air Filters: Pressure Drop & Selection](https://www.dasherfilter.com/guides/ev-hepa-vs-activated-carbon-cabin-filters/)
-- [448 Dedicated Photographed OE SKU Specification Pages](https://www.dasherfilter.com/products/oe-reference-catalogue/)
-- [HDASHER Edição em Português (Brasil & Portugal)](https://www.dasherfilter.com/pt/)
+```sh
+node scripts/sync-data.mjs ../hdasher-filter/website/dist/api/v1/skus/index.json
+```
